@@ -13,9 +13,10 @@ Git marketplace availability is not a Claude or OpenAI directory listing. The
 Claude provider plugin is not listed: at the 2026-10-01 developer-portal
 readback its submission needed changes, and no public plugin listing URL has
 been recorded. Claude's published connector-only listing remains separate. The
-native OpenAI package is listed separately in OpenAI's plugin directory
-([version `2.2.0`](https://chatgpt.com/plugins/plugin_asdk_app_6ac2beb77334819185aecf580c3eebab),
-read back on 2026-11-11).
+native OpenAI package is listed separately in
+[OpenAI's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac2beb77334819185aecf580c3eebab).
+OpenAI reviews each uploaded version before the listing shows it, so the
+listing can show an earlier version than this repository.
 
 ## Install for Claude
 
@@ -40,7 +41,7 @@ that marketplace. Adding the plugin does not sign you in: open its
 **Connectors** tab, add or connect Slatemark there, and approve the sign-in.
 
 The Claude package includes the connector, the `analytical-framework` skill,
-and six workflow commands. Claude Code and Cowork run them as typed
+and eight workflow commands. Claude Code and Cowork run them as typed
 `/slatemark:*` commands; in Claude chat each loads as a skill. See
 [`plugin/README.md`](plugin/README.md).
 
@@ -62,6 +63,10 @@ confirmed `0.4.2`; restart an already running session to use it. This
 check leaves later-release `autoUpdate` and the shared claude.ai, Desktop,
 and mobile install record unverified.
 
+In a Claude Code terminal session, you can instead have Claude Code update
+the plugin by itself: run `/plugin`, open the **Marketplaces** tab, select
+`slatemark-plugin`, and turn on auto-update.
+
 ## Install for Codex
 
 ```text
@@ -71,7 +76,7 @@ codex plugin add slatemark@slatemark-codex-plugin
 
 Start a new Codex task after installation and authenticate when prompted. The
 native package includes the connector, the `analytical-framework` skill, and
-six focused workflow skills. See
+eight focused workflow skills. See
 [`plugins/slatemark/README.md`](plugins/slatemark/README.md).
 
 **Refresh an existing Codex install:**
@@ -89,18 +94,19 @@ authenticated Slatemark workflow. Start a new Codex task to load a refreshed
 package.
 
 Neither git install is an OpenAI directory listing. Slatemark submits the
-native package to OpenAI's plugin directory separately, as a ZIP; no public
-ChatGPT or Codex listing has been verified or recorded.
+native package to OpenAI's plugin directory separately, as a ZIP, and that
+listing is linked above.
 
 ## Connection and plans
 
 The packages connect to `https://slatemark.ai/mcp` with OAuth. There is no
 token to paste. A Slatemark account is required. Free includes one constrained
-AI-client connection. Plus adds current brokerage Account Data, available
-past booked activity imported into the trade journal, newly available booked
-activity imported periodically, short interest history from FINRA, additional
-active AI-client connections, and a higher fair-use limit. Sign up at
-<https://slatemark.ai>.
+AI-client connection. Plus adds deeper research (option chains, cross-symbol
+comparisons, and insider and institutional filings), current brokerage Account
+Data, available past booked activity imported into the trade journal, newly
+available booked activity imported periodically, short interest history from
+FINRA, additional active AI-client connections, and a higher fair-use limit.
+Sign up at <https://slatemark.ai>.
 
 After installation, start with this Free research workflow in a supported
 client. Copy the full question from <https://slatemark.ai/first-workflow>:

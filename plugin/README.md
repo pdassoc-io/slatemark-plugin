@@ -5,7 +5,7 @@
 This bundle connects supported Claude clients to Slatemark's delayed market
 data, technical calculations, SEC filings, and macroeconomic research. Your
 private journal and the bundled analytical-framework skill are optional
-context, and the plugin adds six workflow commands. Slatemark supplies factual
+context, and the plugin adds eight workflow commands. Slatemark supplies factual
 tool results, and Claude creates the response.
 
 For connector-only setup, open the
@@ -40,10 +40,11 @@ open the plugin's **Connectors** tab, add or connect Slatemark there, and
 approve the Slatemark sign-in in your browser. In Claude Code, run any
 Slatemark tool or `/mcp` and approve the sign-in. There is no token to paste.
 
-A Slatemark account is required. Free includes one constrained
-AI-client connection. Plus adds current brokerage Account Data,
-available booked-activity and backfill import, periodic reconciliation, FINRA,
-additional active AI-client connections, and higher fair-use limits.
+A Slatemark account is required. Free includes one constrained AI-client
+connection. Plus adds deeper research (option chains, cross-symbol
+comparisons, and insider and institutional filings), current brokerage Account
+Data, available booked-activity and backfill import, periodic reconciliation,
+FINRA, additional active AI-client connections, and higher fair-use limits.
 
 ## Update
 
@@ -61,6 +62,10 @@ claude plugin list
 ```
 
 Restart an already running Claude Code session to load the update.
+
+In a Claude Code terminal session, you can instead have Claude Code update
+the plugin by itself: run `/plugin`, open the **Marketplaces** tab, select
+`slatemark-plugin`, and turn on auto-update.
 
 ## Try this first
 
@@ -91,7 +96,9 @@ additional research and optional journal workflows.
   - `/slatemark:catalyst-map [ticker] [horizon]`
   - `/slatemark:regime-check`
   - `/slatemark:pre-trade-brief [ticker] [horizon]`
+  - `/slatemark:trade-plan [ticker] [horizon]`
   - `/slatemark:position-review [ticker]`
+  - `/slatemark:relative-strength-read [ticker] [peer] [horizon]`
   - `/slatemark:earnings-setup [ticker]`
   - `/slatemark:post-mortem [ticker]`
 
