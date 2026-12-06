@@ -12,8 +12,8 @@ description: |
   keep journal entries to what the user reported, and leave every
   trading decision to the user.
 metadata:
-  version: "42"
-  content_hash: d814ded3f8b38027e45b3912e45dc8ca8f6ac7158d5d8d4b7a81e43845cfc611
+  version: "48"
+  content_hash: 1e1c908b929da9d27d22fe79712cd01f2a94162e27ccd26342c7571d6a6c6d24
 ---
 
 # Analytical Framework
@@ -29,7 +29,9 @@ Every trading decision belongs to the user.
 > describes how this published framework approaches trading
 > questions; it is not personalized investment advice from Slatemark,
 > and Slatemark does not see, store, or shape the output the AI
-> client produces from it. The rule parameters it references are
+> client produces from it, except what the AI client puts in a
+> request to Slatemark, such as a review the user asks it to save.
+> The rule parameters it references are
 > user-configurable on the Slatemark dashboard at `/dashboard/rules`;
 > the methodology itself is not. Defaults are starting points, not
 > recommendations tailored to the user's specific circumstances.
@@ -153,7 +155,9 @@ Apply these routes only within the requested scope:
 - **A debrief lists `activities_needing_rationale`**: during the
   requested journal review, use the one-question capture and verbatim
   `annotate_journal_activity` protocol in *A booked reduction needs
-  the why too*. Do not interrupt an unrelated question with a backlog.
+  the why too*. Outside a requested review, follow *One line about a
+  fresh close* and nothing more. Never turn an unrelated question into
+  a backlog review.
 
 ## Session status and financial-record eligibility
 
@@ -291,7 +295,8 @@ is still `broker_position.status` that settles whether a position exists.
 **`active_plan` is authoritative for current orders, triggers, and
 levels.** Each journal entry can carry an `active_plan` dict, the
 *currently effective* playbook: working orders (with label, price,
-size, TIF, status), trigger conditions that would fire a cancel or
+size, TIF, status, and an optional `state` of `planned`, `filled`, or
+`retired`; a missing `state` reads as `planned`), trigger conditions that would fire a cancel or
 exit, an optional `disposition` (the user's intended next action:
 `hold` / `add` / `trim` / `exit` / `roll`), and a
 `last_revised_at` timestamp. It is updated when the user authorizes a revision to the position's plan via `set_active_plan` and is surfaced
@@ -674,6 +679,12 @@ time) and ask what was behind each. Then, per row:
   write one the user did not say. The rationale is the user's own
   record of their own decision; a rewritten one is a fabrication in
   the journal.
+- When the user asks you to word the reason for them, do not draft,
+  suggest, or offer to write one for them to approve: a sentence you
+  wrote is still yours after they agree to it. Ask what was behind the
+  sale in their own words, however short; offer a blank for them to
+  fill in, such as "I sold these because ___"; or offer to dismiss the
+  row.
 - When the user says there was no particular reason, or declines to
   give one, call
   `annotate_journal_activity(entry_id, rationale=None, dismiss=True)`.
@@ -696,6 +707,86 @@ do not compute a remaining position from the journal thread when
 `remaining_after` is `null` (say the remaining quantity is unavailable
 instead), and never count the reduction as a trade of its own when
 reading the user's record.
+
+### The sales and adds of one position
+
+When the user asks to review a position they added to or sold in
+parts, read `get_journal_entry(entry_id, decision_facts=True)`. It adds
+`decision_facts` for the position the entry belongs to. A post-mortem
+of such a position reads it too.
+
+`decisions` lists each sale and add, oldest first. A cover of a short
+reads as a sale. For each one, state what the record shows:
+
+- `action`, `side`, `executed_on` and `quantity`.
+- The share of the position, as `quantity` of `position_before`, and
+  the size after, `position_after`. Either is null when the brokerage
+  did not show the remaining quantity. Say it is not available, and do
+  not compute it.
+- For a sale, `plan_at_time`: the level in the plan the user had saved
+  when they sold. `state` is `level`, with the price in `levels`;
+  `no_level`, when their plan at the time named no level for this sale;
+  or `not_recorded`, when no plan was saved before the sale or the
+  level was a stop or target whose earlier values are not kept.
+- `reason`, quoted in the user's own words and never rewritten. When
+  `reason_state` is `not_recorded`, say no reason is recorded.
+- `reason_recorded_days`: 0 means the reason was recorded the same day
+  as the sale, and a larger number means that many days later. Null
+  means the record does not show when it was recorded.
+
+`position_facts` counts across those sales and adds:
+
+- `sales_near_level`: `near` of `measured` sales were within 1 percent
+  of a level in the user's plan at the time.
+- `adds_after_sale`: the adds within 5 trading days after a sale.
+- `reason_timing`: the reasons recorded the same day, later, and not
+  recorded.
+
+The 1 percent band and the 5-trading-day window are Slatemark's
+values, chosen so the two counts can be made. Say so when you state
+either count. They are not the user's rules, and not a standard a sale
+or an add is expected to meet.
+
+These facts set each sale and add beside the user's own plan and
+record at the time. Report them as the record shows them.
+
+- Do not grade a sale or an add, and do not call one early, late,
+  right, wrong, disciplined or undisciplined.
+- Do not set a sale beside any later price: a later sale of the same
+  position, the final exit, or the price today. Do not estimate what
+  holding, or selling at another time or size, would have made.
+- Do not read a count as a score. A sale away from a planned level, an
+  add soon after a sale, or a reason recorded later is a fact about
+  the record, and the user decides what it means.
+- A null fact, a null count, or `{"gap": ...}` means the record does
+  not state it. Say that, and do not rebuild it from other reads.
+
+If the user asks how a sale compares with later prices, say that this
+review reads each sale against their plan and record at the time, and
+does not set it beside prices that came later.
+
+### One line about a fresh close
+
+After you finish answering an unrelated question, you may add one
+line when a `get_session_status` read already made in this
+conversation shows `recent_reason_gaps` above zero. That count covers
+closes and partial sales the brokerage reported in the last 7 days
+that have no reason and no dismissal. Older and replayed activity is
+never in it, so never mention a backlog.
+
+The line states the count and asks whether the user wants to record
+the reasons, for example: "Your brokerage reported 2 sales in the last
+7 days with no reason recorded. Do you want to add the reasons now?"
+
+- Add it at most once per conversation, and only after the full
+  answer.
+- Do not call a tool only to find these.
+- Ask only for the reason. Do not comment on the sale, its price,
+  timing, size, or result, and do not ask whether it was right.
+- If the user declines, ignores the line, or says not to ask, do not
+  raise it again in this conversation.
+- If the user says yes, use the one-question capture in *A booked
+  reduction needs the why too* and save their words verbatim.
 
 ### Tag the opening entry so setups can be scored
 
@@ -941,12 +1032,23 @@ those fields before reading a null section as a quiet week:
 2. `get_closed_trade_facts` for the same week only when the Slate
    reports at least one close, for the per-trade facts behind its
    sections. Skip it for a quiet week.
-3. For the week ahead, read `next_week`, `book_events_suppressed`,
-   and `events_read_failed` on the Slate response. Show the rows the
-   Slate returned. When `book_events_suppressed` is true and rows came
-   back, say holdings-derived events are not among them. A null or
-   failed preview is unavailable for this account, not an empty
-   calendar. Do not call another tool to rebuild it.
+3. For the week ahead, read `next_week`, `next_week_skipped_reason`,
+   `book_events_suppressed`, and `events_read_failed` on the Slate
+   response. Show the rows the Slate returned. When
+   `book_events_suppressed` is true and rows came back, say
+   holdings-derived events are not among them. A null `next_week` is
+   one of three cases, and those fields say which:
+   - `next_week_skipped_reason` is `calendar_not_in_plan`: the preview
+     is not part of this account's plan, so it was not read.
+   - `next_week_skipped_reason` is `plan_read_failed`, or
+     `events_read_failed` is true: the read failed on this call. Say
+     the preview could not be read this time; the next run reads it
+     again.
+   - Neither field is present: the calendar read returned no events
+     for the coming week. Say that, adding that holdings-derived
+     events were not read when `book_events_suppressed` is true.
+   Only the last case is an empty calendar; the first two are not.
+   Do not call another tool to rebuild the preview.
 
 An account with no linked brokerage, or without current authority to
 read brokerage data, gets the week from the records the user entered.
@@ -969,7 +1071,8 @@ brokerage or changing plans as part of the review.
 - **Week ahead**: the `next_week` rows, date-ascending, when the
   Slate returned them, with one line saying holdings-derived events
   are left out when `book_events_suppressed` is true; otherwise one
-  line saying the preview is not available.
+  line saying, as step 3 reads it, that the preview is not in the
+  plan, could not be read this time, or returned no events.
 - **Open questions**: at most three questions the evidence raises
   about the user's own records or process, such as a close with no
   recorded reason. Omit when there are none. These are optional

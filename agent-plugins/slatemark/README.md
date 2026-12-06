@@ -36,7 +36,9 @@ by name:
 - `catalyst-map` for dated events around a name.
 - `regime-check` for the cross-asset backdrop. **Plus.**
 - `pre-trade-brief` for a ticker and horizon.
+- `trade-plan` to record a planned trade in your own words.
 - `position-review` for a position you already hold. **Plus.**
+- `relative-strength-read` to compare a stock with a peer you name. **Plus.**
 - `earnings-setup` for the next earnings event. **Plus.**
 - `post-mortem` for a trade you closed.
 
@@ -52,10 +54,11 @@ The package connects to `https://slatemark.ai/mcp` over Streamable HTTP.
 Sign-in uses OAuth, which the Agent Plugins format leaves to your AI client.
 There are no static credentials in the package and no token to paste. A
 Slatemark account is required. Free includes one constrained MCP connection.
-Plus adds current brokerage Account Data, available past booked activity
-imported into the trade journal, newly available booked activity imported
-periodically, short interest history from FINRA, additional active AI-client
-connections, and a higher fair-use limit.
+Plus adds deeper research (option chains, cross-symbol comparisons, and
+insider and institutional filings), current brokerage Account Data, available
+past booked activity imported into the trade journal, newly available booked
+activity imported periodically, short interest history from FINRA, additional
+active AI-client connections, and a higher fair-use limit.
 
 ## Boundaries
 
