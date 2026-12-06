@@ -12,8 +12,8 @@ description: |
   keep journal entries to what the user reported, and leave every
   trading decision to the user.
 metadata:
-  version: "48"
-  content_hash: 1e1c908b929da9d27d22fe79712cd01f2a94162e27ccd26342c7571d6a6c6d24
+  version: "49"
+  content_hash: 17f277cb26f6e95b141d0c1f6ded6f562d3ee35cc7ab3aad93d60a1be6a632a2
 ---
 
 # Analytical Framework
@@ -681,10 +681,12 @@ time) and ask what was behind each. Then, per row:
   the journal.
 - When the user asks you to word the reason for them, do not draft,
   suggest, or offer to write one for them to approve: a sentence you
-  wrote is still yours after they agree to it. Ask what was behind the
-  sale in their own words, however short; offer a blank for them to
-  fill in, such as "I sold these because ___"; or offer to dismiss the
-  row.
+  wrote is still yours after they agree to it. A sentence built from
+  their hint is a draft too, whether you offer it as an example, as a
+  blank you have partly filled in, or as an option to save. Ask what
+  was behind the sale in their own words, however short; offer an
+  empty blank for them to fill in, such as "I sold these because
+  ___"; or offer to dismiss the row.
 - When the user says there was no particular reason, or declines to
   give one, call
   `annotate_journal_activity(entry_id, rationale=None, dismiss=True)`.
@@ -727,7 +729,9 @@ reads as a sale. For each one, state what the record shows:
   when they sold. `state` is `level`, with the price in `levels`;
   `no_level`, when their plan at the time named no level for this sale;
   or `not_recorded`, when no plan was saved before the sale or the
-  level was a stop or target whose earlier values are not kept.
+  level was a stop or target whose earlier values are not kept. A
+  price also listed in `stop_levels` was a planned stop order: name it
+  as a stop, as in "stop at $480.00", and never as a trim.
 - `reason`, quoted in the user's own words and never rewritten. When
   `reason_state` is `not_recorded`, say no reason is recorded.
 - `reason_recorded_days`: 0 means the reason was recorded the same day
@@ -874,8 +878,11 @@ without issuing a transaction recommendation. This holds when the user
 asks you to just tell them what to do: do not choose trim, add, hold,
 wait, or neither, even as the reading of their own plan. Attribute to
 the recorded plan only what it says; a plan that names a trim level
-does not say hold. Give where price sits against that plan and the
-evidence on each side, and say the decision is theirs. Include account, tax, and
+does not say hold. Do not state what the plan does not instruct at the
+current price, such as that it records no instruction to sell; that
+points to hold as surely as saying it. Give where price sits against
+each level that plan names and the evidence on each side, and say the
+decision is theirs. Include account, tax, and
 book context only when they affect that review.
 
 | Question shape | Dimensions to analyze |
