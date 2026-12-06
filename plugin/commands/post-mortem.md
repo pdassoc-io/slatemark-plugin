@@ -31,8 +31,9 @@ not disprove the execution. Do not infer any state the tools did not return.
 - For a position with adds or partial sales, read
   `get_journal_entry(entry_id, decision_facts=True)` and lay out each
   sale and add in order from `decision_facts`: its share of the
-  position, the level in the plan the user had saved at the time, their
-  recorded reason, and when they recorded it. Then state the counts in
+  position, the level in the plan the user had saved at the time (named
+  as a stop when `plan_at_time.stop_levels` lists it), their recorded
+  reason, and when they recorded it. Then state the counts in
   `position_facts`, and say that the 1 percent band and the
   5-trading-day window are Slatemark's values, not the user's rules.
   These are facts from the user's records, set beside their own plan

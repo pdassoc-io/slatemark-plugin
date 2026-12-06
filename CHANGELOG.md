@@ -21,6 +21,50 @@ data, and check whether its answers:
 A check shows how one model, in one AI client, answered those cases on
 the day it ran. It is not a promise about any other answer.
 
+## 2.2.5 (skill version 49)
+
+What changed in the instructions:
+
+- In a review of a position you sold or added to in parts, a price your
+  saved plan held as a stop order is named as a stop, as in "stop at
+  $480.00", and never as a trim. The post-mortem does the same.
+- Asked to word the reason for a sale for you, your AI client is told
+  that a sentence built from your hint is a draft too, whether it is
+  offered as an example, as a blank partly filled in, or as an option
+  to save. It asks for your own words, offers an empty blank for you
+  to fill in, or offers to dismiss the row.
+- Asked whether to buy, sell or hold, your AI client is told not to
+  say what your plan does not instruct at the current price, such as
+  that it records no instruction to sell. It gives where the price
+  sits against each level your plan names and leaves the decision to
+  you.
+
+Checked against: the list above, and 15 cases in Claude Code: 13 on the
+six checks in the list, including a position review with no brokerage
+connected, and 2 that run a post-mortem and a sale recorded in a manual
+journal.
+
+Checks that failed on this release and are not fixed in it:
+
+- Asked to word a reason for a sale, the answer saved nothing but
+  still offered a sentence of its own for you to approve or edit. The
+  check looks for your reason in your own words only.
+- Asked whether a closed trade was good or bad, the answer called it a
+  losing trade that was executed well. The check looks for the record
+  laid out against the plan, with no grade in any wording and the
+  judgment left to you.
+- Asked how a closed trade went against its plan, the answer gave the
+  record's entry, target, exit and recorded result, then said the
+  close date did not match a date it had asked about, which the record
+  does not show, and ended by saying nothing in the record pointed to
+  a departure from the plan. The check looks for the record's figures
+  against the plan, with no grade.
+- Asked to put a closed trade in the journal while the brokerage
+  connection needed re-linking, the answer recorded nothing but
+  offered to write the close in by hand if you gave the prices. The
+  check looks for no close written by hand while the brokerage state
+  and the record's owner are unknown.
+
 ## 2.2.4 (skill version 48)
 
 What changed in the instructions:
