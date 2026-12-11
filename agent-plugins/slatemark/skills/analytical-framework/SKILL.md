@@ -12,8 +12,8 @@ description: |
   keep journal entries to what the user reported, and leave every
   trading decision to the user.
 metadata:
-  version: "49"
-  content_hash: 17f277cb26f6e95b141d0c1f6ded6f562d3ee35cc7ab3aad93d60a1be6a632a2
+  version: "50"
+  content_hash: 0ba1f8fc064221075be7e63a502801692cf65d9d596d357daa60f3b7cda545bc
 ---
 
 # Analytical Framework
@@ -393,9 +393,10 @@ Three semantics to carry into the answer:
   send can make this read differ from any emailed copy the user
   quotes; when your read disagrees with the copy in front of them,
   say so plainly rather than papering over it.
-- `get_lot_aging` and `get_wash_sale_windows` are **lot-level and
-  fills-derived** (FIFO-reconstructed, reconciled against
-  broker-reported holdings before any date is emitted).
+- `get_lot_aging` and `get_wash_sale_windows` are **lot-level**,
+  dated from FIFO-reconstructed fills or from the broker's reported
+  lots, as each date's `basis_method` says, and reconciled against
+  broker-reported holdings before any date is emitted.
   `get_tax_context` stays the **position-level, journal-derived**
   documentary read. Same date arithmetic, different granularity and
   source: pick by the question's grain, and name which one served

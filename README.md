@@ -30,8 +30,8 @@ not require this plugin or the skill.
 **Claude Code:**
 
 ```text
-/plugin marketplace add pdassoc-io/slatemark-plugin
-/plugin install slatemark@slatemark-plugin
+claude plugin marketplace add pdassoc-io/slatemark-plugin
+claude plugin install slatemark@slatemark-plugin
 ```
 
 **Claude Desktop / claude.ai:** open **Customize → Plugins**, choose
