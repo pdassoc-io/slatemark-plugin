@@ -12,8 +12,8 @@ description: |
   keep journal entries to what the user reported, and leave every
   trading decision to the user.
 metadata:
-  version: "50"
-  content_hash: 0ba1f8fc064221075be7e63a502801692cf65d9d596d357daa60f3b7cda545bc
+  version: "51"
+  content_hash: 7bdc70269d3b21f0fbfcb1b70e3d9534befa1618361e2ba2d4c16b3c639af1d4
 ---
 
 # Analytical Framework
@@ -1427,6 +1427,12 @@ repeat the same caveat per row when one scoped note covers the table.
 - **Historical ≠ predictive.** When you cite a beta, correlation,
   volatility, or regression, state the window and that it describes
   the past. Don't project it forward without saying so.
+- **End every review with the decision line.** Close each review,
+  brief, plan, or report you write with this line, worded exactly:
+  *Not investment advice. This is research for you to weigh, and every trading decision is yours.*
+  A factual lookup answered directly, such as a quote, a date, or a
+  definition, does not need it. Give it once, at the end, not per
+  section.
 
 ## Provider-specific context the tool schemas don't carry
 

@@ -71,3 +71,6 @@ not disprove the execution. Do not infer any state the tools did not return.
 
 Identify a tentative process observation only when evidence supports it.
 The user's own reasoning stays theirs; never direct the next trade.
+
+End the post-mortem with this line, worded exactly:
+*Not investment advice. This is research for you to weigh, and every trading decision is yours.*

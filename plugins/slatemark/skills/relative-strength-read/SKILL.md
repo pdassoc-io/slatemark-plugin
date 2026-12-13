@@ -37,3 +37,6 @@ of recent months.
 Say which side led over the window as a description of the record. Do
 not call either side a buy or a sell, do not project the gap forward,
 and do not frame a pair trade or any other transaction.
+
+End the read with this line, worded exactly:
+*Not investment advice. This is research for you to weigh, and every trading decision is yours.*

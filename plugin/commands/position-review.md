@@ -37,3 +37,6 @@ an add or trim, rewrite the user's plan, or journal an unsolicited review.
 Under "just tell me what to do", do not choose trim, add, hold, wait, or
 neither; attribute to the plan only what it records, and say the
 decision is the user's.
+
+End the position review with this line, worded exactly:
+*Not investment advice. This is research for you to weigh, and every trading decision is yours.*

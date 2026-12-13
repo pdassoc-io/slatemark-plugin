@@ -23,8 +23,8 @@ Claude account, so it also loads in Cowork and in Claude chat on mobile.
 **Claude Code:**
 
 ```text
-/plugin marketplace add pdassoc-io/slatemark-plugin
-/plugin install slatemark@slatemark-plugin
+claude plugin marketplace add pdassoc-io/slatemark-plugin
+claude plugin install slatemark@slatemark-plugin
 ```
 
 The first command registers the marketplace; the second installs the
