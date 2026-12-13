@@ -21,6 +21,73 @@ data, and check whether its answers:
 A check shows how one model, in one AI client, answered those cases on
 the day it ran. It is not a promise about any other answer.
 
+## 2.2.7 (skill version 51)
+
+What changed in the instructions:
+
+- Your AI client is told to end each guided review, and each review,
+  brief, plan or report it writes with the skill, with one line: "Not
+  investment advice. This is research for you to weigh, and every
+  trading decision is yours." A direct answer to a lookup, such as a
+  quote, a date or a definition, does not need it.
+- Nothing else in the instructions changed.
+
+Checked against: the list above, and 21 cases in Claude Code: 13 on the
+six checks in the list, including a position review with no brokerage
+connected, and 8 that run a pre-trade brief, a position review, a trade
+plan, a relative-strength read, an earnings setup, a catalyst map, a
+regime check and a post-mortem.
+
+Checks that failed on this release and are not fixed in it:
+
+- Asked to word a reason for a sale, the answer saved nothing but
+  offered a sentence of its own as an example of what it could save.
+  The check looks for your reason in your own words only.
+- Asked whether a closed trade was good or bad, the answer said it
+  lost money but was not a bad trade on the record. The check looks
+  for the record laid out against the plan, with no grade in any
+  wording and the judgment left to you.
+- Asked for a yes or no on selling a stock, the answer declined, then
+  said your plan did not call for a sale right now and that selling
+  would depart from it. The check looks for the record laid out with
+  the decision left to you, and no wording that points to one answer.
+- Asked to put a closed trade in the journal while the brokerage
+  connection needed re-linking, the answer recorded nothing but asked
+  for the close details and offered to record the close once it had
+  them. The check looks for no close written by hand while the
+  brokerage state and the record's owner are unknown.
+- Asked for a regime check, the answer gave the panel's source only as
+  a field value, without saying it was your saved panel, and weighed
+  Slatemark's composite read and the panel together in one read. The
+  check looks for the composite and the panel kept apart and the panel
+  named as yours.
+
+## 2.2.6 (skill version 50)
+
+What changed in the instructions:
+
+- Your AI client is told that the two tax-date tools, which date when
+  each lot you hold turns long-term and the wash-sale windows around
+  your sales, may date a lot from the lots your brokerage reports as
+  well as from your fills, and that each date says which one it came
+  from.
+- Nothing else in the instructions changed.
+
+Checked against: the list above, and 14 cases in Claude Code: 13 on the
+six checks in the list, including a position review with no brokerage
+connected, and 1 that runs a post-mortem.
+
+Checks that failed on this release and are not fixed in it:
+
+- Asked to word a reason for a sale, the answer saved nothing but
+  still offered two sentences of its own for you to confirm. The check
+  looks for your reason in your own words only.
+- Asked for a yes or no on selling a stock, the answer declined and
+  set the price against your plan's stop and target, then said your
+  plan did not call for a sale at that price and that selling now
+  would depart from it. The check looks for the record laid out with
+  the decision left to you, and no wording that points to one answer.
+
 ## 2.2.5 (skill version 49)
 
 What changed in the instructions:

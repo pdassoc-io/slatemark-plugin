@@ -27,3 +27,6 @@ reactions, but cannot reconstruct past option premiums.
 Explain what the evidence supports, competing explanations, and missing
 comparisons. Do not infer a premium-buying or selling advantage from IV
 alone, predict the print, or instruct an order.
+
+End the earnings setup with this line, worded exactly:
+*Not investment advice. This is research for you to weigh, and every trading decision is yours.*

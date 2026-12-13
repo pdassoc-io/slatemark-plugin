@@ -34,3 +34,6 @@ straddle/move proxy. A chain prices an expiration containing potentially
 several events; do not assign its whole premium to each calendar event or
 label the proxy a one-sigma forecast. No options source means no implied
 move figure. Present dated facts and uncertainty, never trading direction.
+
+End the catalyst map with this line, worded exactly:
+*Not investment advice. This is research for you to weigh, and every trading decision is yours.*
