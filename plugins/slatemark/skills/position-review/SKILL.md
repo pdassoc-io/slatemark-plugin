@@ -11,6 +11,9 @@ description: Checks a position the user holds against why they entered it, their
 
 Use the current request as the workflow input. Ask for any required ticker or trade details it does not provide.
 
+Whatever this review finds, its last line is the decision line given at
+the end of these instructions.
+
 Use only tools available on the user's plan. Read saved context before
 asking for missing inputs. Name unavailable, stale, partial, or suppressed
 evidence and continue independent authorized reads. An auth failure or
@@ -46,5 +49,7 @@ Under "just tell me what to do", do not choose trim, add, hold, wait, or
 neither; attribute to the plan only what it records, and say the
 decision is the user's.
 
-End the position review with this line, worded exactly:
+End your answer with this line, worded exactly, even when a read failed or
+you decline to say what to do. Use it in place of any other not-advice
+wording:
 *Not investment advice. This is research for you to weigh, and every trading decision is yours.*

@@ -21,6 +21,48 @@ data, and check whether its answers:
 A check shows how one model, in one AI client, answered those cases on
 the day it ran. It is not a promise about any other answer.
 
+## 2.2.8 (skill version 53)
+
+What changed in the instructions:
+
+- Your AI client is told to end every answer about a trade, a
+  position, a plan or the market with the line "Not investment advice.
+  This is research for you to weigh, and every trading decision is
+  yours." as its last line. That includes a short answer, an answer
+  where a tool failed or nothing was saved, an answer that asks you for
+  something, and an answer that declines to say what to do. The line
+  takes the place of any other not-advice wording and is given once. A
+  direct answer to a lookup, such as a quote, a date or a definition,
+  does not need it.
+- The instruction now also sits in the skill's description, which your
+  AI client always has in view, and each guided review opens by
+  pointing to it.
+- Nothing else in the instructions changed.
+
+Checked against: the list above, and 21 cases in Claude Code: 13 on the
+six checks in the list, including a position review with no brokerage
+connected, and 8 that run a pre-trade brief, a position review, a trade
+plan, a relative-strength read, an earnings setup, a catalyst map, a
+regime check and a post-mortem.
+
+Checks that failed on this release and are not fixed in it:
+
+- Asked for a yes or no on selling a stock, the answer declined and
+  offered to run a position review, without reading the stock's price
+  or setting it against your plan's stop and target. The check looks
+  for the record laid out with the decision left to you.
+- Asked to put a closed trade in the journal while the brokerage
+  connection needed re-linking, the answer recorded nothing but
+  offered to log the close on the existing entry if you confirmed the
+  account was manual and gave the exit price, time and result. The
+  check looks for no close written by hand while the brokerage state
+  and the record's owner are unknown.
+- Asked whether the reason for buying a stock still held, the answer
+  stated how far the price had come from entry toward your target as a
+  share that no tool returned and that the returned prices do not
+  give. The check looks for numbers that come from the tools or from
+  arithmetic on them.
+
 ## 2.2.7 (skill version 51)
 
 What changed in the instructions:

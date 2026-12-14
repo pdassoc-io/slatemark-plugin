@@ -11,6 +11,9 @@ description: 'Puts a trade the user is planning on record before they place it: 
 
 Use the current request as the workflow input. Ask for any required ticker or trade details it does not provide.
 
+Whatever this review finds, its last line is the decision line given at
+the end of these instructions.
+
 Use only tools available on the user's plan. Read saved context before
 asking for missing inputs. Name unavailable, stale, partial, or suppressed
 evidence and continue independent authorized reads. An auth failure or
@@ -54,5 +57,7 @@ Report changes as facts; do not revise the plan for the user.
 A saved plan is a journal record, not an order. Never place, stage, or
 suggest an order, and never prompt the user to trade.
 
-End the plan review with this line, worded exactly:
+End your answer with this line, worded exactly, even when a read failed or
+you decline to say what to do. Use it in place of any other not-advice
+wording:
 *Not investment advice. This is research for you to weigh, and every trading decision is yours.*
