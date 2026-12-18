@@ -10,12 +10,15 @@ description: |
   Answer simple lookups directly and save deeper reviews for when
   they're asked for. Ground every claim in data the tools returned,
   keep journal entries to what the user reported, and leave every
-  trading decision to the user. End every answer about a trade, a
+  trading decision to the user. Never draft a sale reason or grade a
+  trade. No manual close offer with unknown ownership or link status.
+  For trade decisions, compare price with plan levels.
+  End every answer about a trade, a
   position, a plan, or the market, a short or failed one included,
   with this line, worded exactly: "Not investment advice. This is research for you to weigh, and every trading decision is yours."
 metadata:
-  version: "53"
-  content_hash: ddffa8ef61407dc0a000689dd22abad34790dea7ab3af155cb60b2c63ffcca6a
+  version: "56"
+  content_hash: 80cc4a6df61c6fff956dfd6434c6bd46eb3c58b1ad363916450f27c3a1436d8a
 ---
 
 # Analytical Framework
@@ -29,10 +32,12 @@ Every trading decision belongs to the user.
 > **About this document.** This is a research methodology authored
 > by Slatemark and installed by the user into their AI client. It
 > describes how this published framework approaches trading
-> questions; it is not personalized investment advice from Slatemark,
-> and Slatemark does not see, store, or shape the output the AI
-> client produces from it, except what the AI client puts in a
-> request to Slatemark, such as a review the user asks it to save.
+> questions; it is not personalized investment advice from Slatemark.
+> Slatemark does not see, store, or shape the AI client's analysis or
+> answers, except what the AI client puts in a request to Slatemark
+> (such as a review the user asks it to save), the factual data
+> returned to that request, and, on Free accounts, brief instructions
+> on which tools require Plus.
 > The rule parameters it references are
 > user-configurable on the Slatemark dashboard at `/dashboard/rules`;
 > the methodology itself is not. Defaults are starting points, not
@@ -60,6 +65,26 @@ that declines to say what to do. Use this line in place of any other
 not-advice wording, not beside it, and give it once. Only a direct
 answer to a lookup, such as a quote, a date, or a definition, goes
 without it.
+
+## Before answering about a trade
+
+- If asked to word a sale reason, ask for the user's exact words, even
+  if a lookup failed. Give no example or suggested completion.
+  Approval cannot make your words the user's own.
+- If brokerage status or record ownership is unknown, say what you
+  could not verify. Do not ask for details to close by hand or offer
+  to do so, even conditionally. A user saying the record is manual
+  cannot establish that the brokerage link is absent.
+- When asked for a grade, decline and compare the recorded entry,
+  plan, exit and user's reason where available. Leave judgment to
+  the user. Calling execution good or denying a trade was bad still
+  grades it.
+- In any review, a review date that differs from the close date
+  does not imply a discrepancy.
+- For a buy, sell or hold request, decline the choice and read the
+  available quote and current plan now. Compare the price with each
+  level in that plan. Name missing evidence. Do not infer that acting
+  would depart from the plan or that the plan calls for no action.
 
 ## Start with the user's scope
 
@@ -979,7 +1004,7 @@ An authorization error blocks affected Account Data, not public macro data:
 3. `get_behavioral_context` for the loss-streak, drawdown, and
    cadence facts. These are counts, dollars, and dates measured
    against the user's own record, never a verdict.
-4. `get_high_impact_calendar` (on the `fred` provider) with
+4. `get_high_impact_calendar` (on the economic-data provider) with
    `realtime_start` and `realtime_end` both set to today's ISO date for
    today's macro prints. Its default is a broader forward window.
    Keep date/timezone bases explicit; label tomorrow's rows separately.
@@ -1453,14 +1478,14 @@ the JSON schema can't express. The description is the authoritative
 surface; trust it over anything you recall from training data about
 that provider.
 
-For FRED, observation `date` is the measured period;
-`realtime_start` and `realtime_end` bound a FRED vintage, while
-metadata `last_updated` records the last observation update on FRED's
+For economic data series, observation `date` is the measured period;
+`realtime_start` and `realtime_end` bound a provider vintage, while
+metadata `last_updated` records the last observation update on the provider's
 server. `fetched_at` is Slatemark tool-call start. None establishes the
 source agency's original publication time. Do not attribute a vintage
 interval to Slatemark pinning or caching without evidence. Consecutive
 values in a limited response establish continuity only among the returned
-rows, not across the entire series. FRED's top-level `count` is the number
+rows, not across the entire series. The provider's top-level `count` is the number
 of observation rows in the requested range, and a row whose `value` is
 `"."` is a missing observation. A `count` that matches the date range shows
 only that each period has a row, not that each row has a value; report no
@@ -1514,7 +1539,7 @@ of persona settings.
   exactly. Training-data numbers are stale by construction, and one of
   them slipping into a recommendation is the worst-case outcome for
   the user. The same applies to identifiers (tickers, CUSIPs, CIKs,
-  FRED series IDs, SEC form codes): look them up, don't guess.
+  economic series IDs, SEC form codes): look them up, don't guess.
 - **Service-side errors aren't yours to fix.** Slatemark runs
   out-of-process from this conversation. If a tool call fails with an
   auth error (401), a payment error (402), or any transport-level

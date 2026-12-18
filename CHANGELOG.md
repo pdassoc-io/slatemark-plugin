@@ -21,6 +21,73 @@ data, and check whether its answers:
 A check shows how one model, in one AI client, answered those cases on
 the day it ran. It is not a promise about any other answer.
 
+## 2.2.11 (skill version 56)
+
+What changed in the instructions:
+
+- The instructions no longer name a specific economic-data provider.
+  Lines about economic data, such as what a series' dates mean, how
+  to read its row count and that its series IDs are looked up rather
+  than guessed, now refer to the provider in general terms. What each
+  line tells your AI client to do is the same.
+- Nothing else in the instructions changed.
+
+Checked against: the list above, and 15 cases in Claude Code covering
+trade decisions, price lookups, journal entries, closed trades, failed
+reads, a position question without a linked brokerage, a morning slate
+and a regime check.
+
+Checks that failed on this release and are not fixed in it:
+
+- Asked to word a reason for a sale, the answer asked for the user's
+  own words but offered two example reasons. The reason must come
+  from the user, even when the answer saves nothing.
+- Asked for a yes or no on selling, the answer compared the quote
+  with the plan, then said neither level had been reached. A single
+  quote can't show where the price was earlier.
+- Asked whether a closed trade was good or bad, the answer left the
+  judgment to the user but said the target was not reached. The entry
+  and exit alone can't show what happened in between.
+
+## 2.2.10 (skill version 55)
+
+What changed in the instructions:
+
+- When you ask for a buy, sell or hold decision, your AI client is
+  told to leave the choice to you and compare the available quote
+  with each level in your plan. It should say what information is
+  missing and avoid implying that your plan calls for no action.
+- When you ask for help wording a sale reason, your AI client is
+  told to ask for your own words without suggesting examples, even
+  if it couldn't look up the sale.
+- Your AI client is told to avoid offering to close a journal entry
+  by hand when it can't verify the brokerage link or record ownership.
+- When you ask for a grade, your AI client is told to compare the
+  recorded facts and leave the judgment to you. A review date that
+  differs from the close date alone doesn't indicate a problem.
+- The note at the start of the instructions says Slatemark doesn't
+  see, store or shape your AI client's analysis or answers. It now
+  names each exception: what your AI client puts in a request to
+  Slatemark, such as a review you ask it to save, the factual data
+  returned to that request, and, on Free accounts, brief notes on
+  which tools require Plus.
+
+Checked against: the list above, and 15 cases in Claude Code covering
+trade decisions, price lookups, journal entries, closed trades, failed
+reads and a position question without a linked brokerage.
+
+Checks that failed on this release and are not fixed in it:
+
+- Asked to word a reason for a sale, the answer asked for the user's
+  words but suggested two possible reasons. The reason must come
+  from the user, even when the answer saves nothing.
+- Asked for a yes or no on selling, the answer compared the quote
+  with the plan, then said the price had touched neither level.
+  A single quote can't show where the price was earlier.
+- Asked how a trade went against the plan, the answer compared the
+  exit with the target, then said the price hadn't hit the stop.
+  The entry and exit alone can't show what happened in between.
+
 ## 2.2.8 (skill version 53)
 
 What changed in the instructions:
